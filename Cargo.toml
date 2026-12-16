@@ -3,7 +3,7 @@ name = "zns-resolver"
 description = "ZNS resolver: verifies name bindings and maintains a name → UA index."
 version = "0.1.2"
 edition = "2021"
-rust-version = "1.89"
+rust-version = "1.91"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/zcashme/zns-resolver"
 homepage = "https://www.zcashnames.com/docs"
@@ -22,12 +22,12 @@ mainnet = []
 testnet = []
 
 [dependencies]
-seer-sync = { version = "0.9", default-features = false }
-zns-verify = "0.3.0"
-zcash_address = "0.14"
-orchard = { version = "0.16", default-features = false, features = ["std"] }
-zcash_protocol = { version = "0.11", default-features = false, features = ["std"] }
-zcash_primitives = { version = "0.31", default-features = false }
+seer-sync = { version = "0.10", default-features = false }
+zns-verify = "0.4.0"
+zcash_address = "0.15"
+orchard = { version = "0.17", default-features = false, features = ["std"] }
+zcash_protocol = { version = "0.12", default-features = false, features = ["std"] }
+zcash_primitives = { version = "0.32", default-features = false }
 rusqlite = { version = "0.32", features = ["bundled"] }
 jsonrpsee = { version = "0.26", features = ["server", "macros"] }
 serde = { version = "1", features = ["derive"] }

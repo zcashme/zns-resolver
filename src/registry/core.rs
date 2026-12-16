@@ -199,10 +199,14 @@ pub(crate) fn apply_batch(
                     candidate_dropped("ua is for another network", &txid, action_index);
                     continue;
                 }
-                // The mint only speaks revision-0 unified encoding (ZIP 316);
-                // a later revision is a UA the mint cannot have produced.
-                if revision != zcash_address::unified::Revision::R0 {
-                    candidate_dropped("ua is not revision 0", &txid, action_index);
+                // The mint writes a Revision 0 or Revision 2 unified address
+                // (ZIP 316) as it was given; any other revision is one the mint
+                // cannot have produced.
+                if !matches!(
+                    revision,
+                    zcash_address::unified::Revision::R0 | zcash_address::unified::Revision::R2
+                ) {
+                    candidate_dropped("ua is not revision 0 or 2", &txid, action_index);
                     continue;
                 }
 
