@@ -46,7 +46,7 @@ EOF
 FROM tools AS firmware
 COPY --from=zstd /usr/bin/zstd /usr/bin/zstd
 COPY --from=zstd /usr/lib/libzstd.so.1 /usr/lib/libzstd.so.1
-ADD --checksum=sha256:c38af8c8836ff73108ee449df9972381e9fcf47ab5e124ade836865f143691d6 https://archive.ubuntu.com/ubuntu/pool/main/e/edk2-hwe/ovmf-amdsev-hwe_2025.11-3ubuntu8.2_all.deb /tmp/ovmf.deb
+ADD --checksum=sha256:c38af8c8836ff73108ee449df9972381e9fcf47ab5e124ade836865f143691d6 https://snapshot.ubuntu.com/ubuntu/20261115T000000Z/pool/main/e/edk2-hwe/ovmf-amdsev-hwe_2025.11-3ubuntu8.2_all.deb /tmp/ovmf.deb
 RUN --network=none ar p /tmp/ovmf.deb data.tar.zst | zstd -dc | tar -xOf - ./usr/share/ovmf/OVMF.amdsev.fd > /OVMF.amdsev.fd
 
 FROM kernel AS initramfs
