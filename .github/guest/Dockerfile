@@ -23,6 +23,8 @@ RUN --network=none <<'EOF'
 set -eu
 ln -s /bin/sh /bin/bash
 tar -xJf /tmp/linux.tar.xz --strip-components=1
+sed -i 's/SIGSTKSZ/(1 << 20)/g' tools/objtool/signal.c
+test "$(grep -c '(1 << 20)' tools/objtool/signal.c)" = 2
 # tinyconfig leaves out early-boot support SEV-SNP needs; start from the KVM guest defaults.
 make ARCH=x86_64 x86_64_defconfig
 make ARCH=x86_64 kvm_guest.config
